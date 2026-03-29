@@ -1,0 +1,174 @@
+﻿<Window x:Class="BookManagerLibrary.ManagerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Khu Vực Quản Lý" Height="650" Width="1050"
+        WindowStyle="None" WindowStartupLocation="CenterScreen"
+        AllowsTransparency="True" Background="Transparent"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+
+    <Window.Resources>
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="RowHeight" Value="40"/>
+            <Setter Property="ColumnHeaderHeight" Value="45"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#F0F0F0"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+        </Style>
+    </Window.Resources>
+
+    <Border CornerRadius="12" Background="White">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="20" ShadowDepth="5" Opacity="0.2" Color="Black"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="230"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="#F8F9FA" CornerRadius="12,0,0,12" BorderBrush="#E0E0E0" BorderThickness="0,0,1,0">
+                <StackPanel>
+                    <StackPanel Margin="20,30,20,30">
+                        <TextBlock Text="⚙️" FontSize="50" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Xin chào, Quản lý" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center" Margin="0,10,0,0" Foreground="#2D3142"/>
+                        <TextBlock Text="Role: Manager" Foreground="#8C92A6" FontSize="12" HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+                    <ListBox x:Name="SidebarMenu" SelectedIndex="0" Background="Transparent" BorderThickness="0">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListBoxItem">
+                                            <Border x:Name="border" Background="Transparent" Padding="20,15" Margin="0,5">
+                                                <ContentPresenter/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsSelected" Value="True">
+                                                    <Setter TargetName="border" Property="Background" Value="#E8EAF6"/>
+                                                    <Setter TargetName="border" Property="BorderBrush" Value="#1A237E"/>
+                                                    <Setter TargetName="border" Property="BorderThickness" Value="4,0,0,0"/>
+                                                    <Setter Property="Foreground" Value="#1A237E"/>
+                                                    <Setter Property="FontWeight" Value="Bold"/>
+                                                </Trigger>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="border" Property="Background" Value="#F1F3F4"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="FontSize" Value="15"/>
+                                <Setter Property="Foreground" Value="#5F6368"/>
+                                <Setter Property="Cursor" Value="Hand"/>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+
+                        <ListBoxItem Content="👥 Quản lý Nhân Viên"/>
+                        <ListBoxItem Content="📚 Quản lý Kho Sách"/>
+                    </ListBox>
+
+                    <Button Content="🚪 Đăng Xuất" Click="btnLogout_Click" Background="Transparent" BorderThickness="0" 
+                            Foreground="#D32F2F" FontSize="15" FontWeight="Bold" Cursor="Hand" Margin="20,50,20,0" HorizontalContentAlignment="Left"/>
+                </StackPanel>
+            </Border>
+
+            <TabControl Grid.Column="1" Background="Transparent" BorderThickness="0" SelectedIndex="{Binding SelectedIndex, ElementName=SidebarMenu}">
+                <TabControl.ItemContainerStyle>
+                    <Style TargetType="TabItem">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                    </Style>
+                </TabControl.ItemContainerStyle>
+
+                <TabItem>
+                    <Grid Margin="40,30,40,30">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="1.5*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                            <TextBlock Text="TẠO TÀI KHOẢN MỚI" FontSize="20" FontWeight="Bold" Foreground="#1A237E" Margin="0,0,0,20"/>
+
+                            <TextBlock Text="Tên Đăng Nhập (*):" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBox x:Name="txtUsername" Height="40" Margin="0,0,0,10" Padding="10,0" VerticalContentAlignment="Center" FontSize="14"/>
+
+                            <TextBlock Text="Mật Khẩu (*):" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBox x:Name="txtPassword" Height="40" Margin="0,0,0,10" Padding="10,0" VerticalContentAlignment="Center" FontSize="14"/>
+
+                            <TextBlock Text="Họ và Tên (*):" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBox x:Name="txtEmpFullName" Height="40" Margin="0,0,0,10" Padding="10,0" VerticalContentAlignment="Center" FontSize="14"/>
+
+                            <TextBlock Text="Số Điện Thoại:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBox x:Name="txtEmpPhone" Height="40" Margin="0,0,0,20" Padding="10,0" VerticalContentAlignment="Center" FontSize="14"/>
+
+                            <Button x:Name="btnCreateEmployee" Content="TẠO TÀI KHOẢN" Click="btnCreateEmployee_Click" Background="#1A237E" Foreground="White" Height="45" FontSize="14" FontWeight="Bold" Cursor="Hand"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="DANH SÁCH NHÂN VIÊN" FontSize="20" FontWeight="Bold" Foreground="#1A237E" Margin="0,0,0,20"/>
+                            <DataGrid x:Name="dgEmployees" AutoGenerateColumns="False" IsReadOnly="True" FontSize="14" Height="450">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Mã NV" Binding="{Binding UserId}" Width="80"/>
+                                    <DataGridTextColumn Header="Họ và Tên" Binding="{Binding FullName}" Width="*"/>
+                                    <DataGridTextColumn Header="Tài khoản" Binding="{Binding Username}" Width="120"/>
+                                    <DataGridTextColumn Header="Điện thoại" Binding="{Binding Phone}" Width="120"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Grid>
+                </TabItem>
+
+                <TabItem>
+                    <Grid Margin="40,30,40,30">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="1.5*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                            <TextBlock Text="NHẬP SÁCH VÀO KHO" FontSize="20" FontWeight="Bold" Foreground="#1A237E" Margin="0,0,0,20"/>
+
+                            <TextBlock Text="Tên Sách (*):" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBox x:Name="txtBookTitle" Height="40" Margin="0,0,0,10" Padding="10,0" 
+                                        VerticalContentAlignment="Center" FontSize="14" 
+                                        LostFocus="txtBookTitle_LostFocus"/>
+
+                            <TextBlock Text="Tác Giả (*):" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBox x:Name="txtBookAuthor" Height="40" Margin="0,0,0,10" Padding="10,0" VerticalContentAlignment="Center" FontSize="14"/>
+
+                            <TextBlock Text="Thể Loại (*):" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <ComboBox x:Name="cmbCategories" Height="40" Margin="0,0,0,10" DisplayMemberPath="CategoryName" SelectedValuePath="CategoryId" FontSize="14"/>
+
+                            <TextBlock Text="Số Lượng Nhập (*):" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                            <TextBox x:Name="txtAddQuantity" Height="40" Margin="0,0,0,20" Padding="10,0" VerticalContentAlignment="Center" FontSize="14"/>
+
+                            <Button x:Name="btnSaveBook" Content="LƯU VÀO KHO" Click="btnSaveBook_Click" Background="#2E7D32" Foreground="White" Height="45" FontSize="14" FontWeight="Bold" Cursor="Hand"/>
+                            <TextBlock Text="* Ghi chú: Nếu sách đã tồn tại, hệ thống sẽ tự động cộng dồn số lượng." TextWrapping="Wrap" Foreground="#8C92A6" FontSize="12" Margin="0,10,0,0"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="TÌNH TRẠNG KHO SÁCH" FontSize="20" FontWeight="Bold" Foreground="#1A237E" Margin="0,0,0,20"/>
+                            <DataGrid x:Name="dgBooks" AutoGenerateColumns="False" IsReadOnly="True" FontSize="14" Height="450">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Mã" Binding="{Binding BookId}" Width="60"/>
+                                    <DataGridTextColumn Header="Tên Sách" Binding="{Binding Title}" Width="*"/>
+                                    <DataGridTextColumn Header="Thể loại" Binding="{Binding Category.CategoryName}" Width="100"/>
+                                    <DataGridTextColumn Header="Tổng" Binding="{Binding TotalCopies}" Width="60"/>
+                                    <DataGridTextColumn Header="Sẵn có" Binding="{Binding AvailableCopies}" Width="60"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,15,20,0">
+                <Button Content="✕" Click="btnExit_Click" Background="Transparent" BorderThickness="0" Foreground="#8C92A6" FontSize="18" FontWeight="Bold" Width="30" Height="28" Cursor="Hand"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>
